@@ -32,4 +32,37 @@ handleResponse({
     status:'loading'
 })
 
+type Shape ={
+    area:()=>number
+}
 
+type Circle = Shape & {
+    radius:number
+}
+
+const circle:Circle={
+    radius:5,
+    area:function(){
+        return Number((Math.PI*this.radius**2).toFixed(2))
+    }
+
+}
+
+console.log(`Circle Area: ${circle.area()}`)
+
+type Product = {
+    id: number,
+    name: string,
+    price: number
+}
+
+const products: Product[] = [
+    { id: 1, name: "Laptop", price: 1500 },
+    { id: 2, name: "Mouse", price: 200 }
+]
+
+const calculateTotal=(products:Product[]):number=>{
+    return products.reduce((sum,product)=>sum+product.price,0)
+}
+
+console.log(`Total Price: ${calculateTotal(products)}`) 
